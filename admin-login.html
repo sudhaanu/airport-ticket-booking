@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — SkyBlue Airways</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body class="login-page">
+  <div class="admin-login-card">
+    <div class="login-brand">
+      <div class="login-brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SkyBlue Airways</h1>
+        <p>Admin Operations Portal</p>
+      </div>
+    </div>
+
+    <p class="login-subtitle">Sign in with your administrator credentials to manage flights, bookings, customers, and site settings.</p>
+
+    <div class="demo-credentials">
+      Demo Admin: <strong>admin@skyblue.aero</strong> / <strong>admin123</strong>
+    </div>
+
+    <form id="admin-login-form" novalidate>
+      <div class="form-group">
+        <label for="admin-email">Administrator Email</label>
+        <input type="email" id="admin-email" placeholder="admin@skyblue.aero" required />
+      </div>
+      <div class="form-group">
+        <label for="admin-password">Password</label>
+        <input type="password" id="admin-password" placeholder="Enter password" required />
+      </div>
+      <p class="form-error" id="admin-login-error" role="alert"></p>
+      <button type="submit" class="btn btn-primary btn-lg btn-block">Sign In to Admin Panel</button>
+    </form>
+
+    <div class="login-footer-link">
+      Looking to book a flight? <a href="index.html">Return to Customer Website</a>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="admin-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const adminData = window.SKYBLUE_ADMIN_DATA;
+
+      if (adminData.getAdminSession()) {
+        window.location.href = "admin.html";
+        return;
+      }
+
+      // Initialize default admin account if not present
+      adminData.getAdminAccount();
+
+      const form = document.getElementById("admin-login-form");
+      const errEl = document.getElementById("admin-login-error");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("admin-email").value.trim().toLowerCase();
+        const password = document.getElementById("admin-password").value;
+
+        const admin = adminData.getAdminAccount();
+        if (email !== admin.email.toLowerCase() || password !== admin.password) {
+          errEl.textContent = "Invalid administrator email or password.";
+          return;
+        }
+
+        errEl.textContent = "";
+        adminData.setAdminSession({
+          id: admin.id,
+          name: admin.name,
+          email: admin.email,
+          role: admin.role,
+          loggedInAt: new Date().toISOString()
+        });
+        window.location.href = "admin.html";
+      });
+    })();
+  </script>
+</body>
+</html>

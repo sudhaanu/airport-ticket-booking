@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — SkyBlue Airways</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="admin-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="admin-sidebar" aria-label="Admin Sidebar Navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+            </svg>
+          </div>
+          <div>
+            <strong>SkyBlue</strong>
+            <small>Admin Panel</small>
+          </div>
+        </div>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-link active" data-section="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-section="customers">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Customers</span>
+          <span class="sidebar-badge" id="sb-count-customers">0</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-section="flights">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+          </svg>
+          <span>Flights</span>
+          <span class="sidebar-badge" id="sb-count-flights">0</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-section="bookings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+          </svg>
+          <span>Bookings</span>
+          <span class="sidebar-badge" id="sb-count-bookings">0</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-section="enquiries">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span>Enquiries</span>
+          <span class="sidebar-badge" id="sb-count-enquiries">0</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-section="categories">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+          <span>Categories</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-section="content">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+          </svg>
+          <span>Website Content</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-section="reports">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>Reports</span>
+        </button>
+
+        <button type="button" class="sidebar-link" data-section="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="sidebar-portal-link" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          <span>Customer Website</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="admin-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="topbar-title">
+            <h1 id="topbar-section-title">Dashboard Overview</h1>
+            <p id="topbar-section-sub">Real-time airline booking statistics and performance</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="admin-profile-pill">
+            <div class="admin-avatar" id="topbar-admin-avatar">EV</div>
+            <div class="admin-profile-meta">
+              <strong id="topbar-admin-name">Elena Vance</strong>
+              <span id="topbar-admin-role">Operations Administrator</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="admin-logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <main class="workspace-content">
+        <!-- 1. DASHBOARD -->
+        <section id="section-dashboard" class="admin-section active">
+          <div class="kpi-grid" id="dashboard-kpi-grid"></div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Revenue by Cabin &amp; Top Routes</h3>
+                  <p>Calculated from active bookings in localStorage</p>
+                </div>
+              </div>
+              <div id="dashboard-route-chart" class="bar-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Bookings Breakdown</h3>
+                  <p>Status distribution across all PNRs</p>
+                </div>
+              </div>
+              <div id="dashboard-status-chart" class="donut-wrap"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Recent Bookings</h3>
+                <p>Latest reservations placed on the booking portal</p>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" data-goto="bookings">Manage All Bookings</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>PNR</th>
+                    <th>Passenger</th>
+                    <th>Route</th>
+                    <th>Date</th>
+                    <th>Cabin</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-recent-bookings"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. CUSTOMER MANAGEMENT -->
+        <section id="section-customers" class="admin-section">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                  </svg>
+                  <input type="text" id="customer-search" placeholder="Search name, email, or phone..." />
+                </div>
+                <select id="customer-status-filter" class="filter-select">
+                  <option value="all">All Statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="Suspended">Suspended</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="add-customer-btn">+ Add Customer</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Bookings</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. FLIGHT MANAGEMENT -->
+        <section id="section-flights" class="admin-section">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                  </svg>
+                  <input type="text" id="flight-search" placeholder="Search flight #, airline, or route..." />
+                </div>
+                <select id="flight-cabin-filter" class="filter-select">
+                  <option value="all">All Classes</option>
+                  <option value="Economy">Economy</option>
+                  <option value="Business">Business</option>
+                  <option value="First Class">First Class</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="add-flight-btn">+ Add Flight</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Flight</th>
+                    <th>Airline</th>
+                    <th>Route</th>
+                    <th>Date &amp; Time</th>
+                    <th>Class</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="flights-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. BOOKING MANAGEMENT -->
+        <section id="section-bookings" class="admin-section">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                  </svg>
+                  <input type="text" id="booking-search" placeholder="Search PNR, passenger, or route..." />
+                </div>
+                <select id="booking-status-filter" class="filter-select">
+                  <option value="all">All Statuses</option>
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>PNR</th>
+                    <th>Passengers</th>
+                    <th>Flight &amp; Route</th>
+                    <th>Travel Date</th>
+                    <th>Seats</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. ENQUIRIES -->
+        <section id="section-enquiries" class="admin-section">
+          <div class="card">
+            <div class="toolbar">
+              <div class="toolbar-left">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                  </svg>
+                  <input type="text" id="enquiry-search" placeholder="Search sender, email, or subject..." />
+                </div>
+                <select id="enquiry-status-filter" class="filter-select">
+                  <option value="all">All Statuses</option>
+                  <option value="Open">Open</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="add-enquiry-btn">+ Log Enquiry</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="enquiries-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. CATEGORIES -->
+        <section id="section-categories" class="admin-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Flight Categories &amp; Travel Classes</h3>
+                <p>Configure fare multipliers, baggage allowances, and active cabin classes</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="add-category-btn">+ Add Category</button>
+            </div>
+            <div id="categories-grid" class="categories-grid"></div>
+          </div>
+        </section>
+
+        <!-- 7. WEBSITE CONTENT -->
+        <section id="section-content" class="admin-section">
+          <div class="content-layout">
+            <form id="content-form" class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Homepage Banners &amp; Text Content</h3>
+                  <p>Updates immediately reflect on the customer-facing homepage</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="reset-content-btn">Reset Defaults</button>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="content-hero-pill">Hero Badge Pill</label>
+                  <input type="text" id="content-hero-pill" required />
+                </div>
+                <div class="form-group">
+                  <label for="content-search-hint">Search Card Hint</label>
+                  <input type="text" id="content-search-hint" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="content-hero-title">Homepage Headline</label>
+                <input type="text" id="content-hero-title" required />
+              </div>
+
+              <div class="form-group">
+                <label for="content-hero-subtitle">Homepage Subtitle</label>
+                <textarea id="content-hero-subtitle" rows="2" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="content-hero-image">Hero Background Image URL (optional)</label>
+                <input type="url" id="content-hero-image" placeholder="https://images.unsplash.com/..." />
+              </div>
+
+              <div class="form-group">
+                <label for="content-promo-banner">Announcement Banner Text (optional)</label>
+                <input type="text" id="content-promo-banner" placeholder="e.g. Save 15% on winter transatlantic routes!" />
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="content-popular-title">Popular Routes Heading</label>
+                  <input type="text" id="content-popular-title" required />
+                </div>
+                <div class="form-group">
+                  <label for="content-popular-subtitle">Popular Routes Subheading</label>
+                  <input type="text" id="content-popular-subtitle" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="content-footer-text">Footer Description</label>
+                <input type="text" id="content-footer-text" required />
+              </div>
+
+              <button type="submit" class="btn btn-primary">Save Website Content</button>
+            </form>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Live Banner Preview</h3>
+                  <p>How the customer hero banner looks with current text &amp; image</p>
+                </div>
+              </div>
+              <div id="content-live-preview" class="hero-preview-box">
+                <span class="preview-pill" id="preview-pill">Direct &amp; Connecting Global Flights</span>
+                <h2 id="preview-title">Fly Smarter Across Major International Airports</h2>
+                <p id="preview-subtitle" style="margin:0; opacity:0.9; font-size:0.92rem;">Search real-time schedules...</p>
+              </div>
+              <div id="preview-promo-box" class="demo-credentials hidden" style="margin-top:16px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. REPORTS -->
+        <section id="section-reports" class="admin-section">
+          <div class="card">
+            <div class="toolbar">
+              <div class="tabs-bar" id="report-tabs">
+                <button type="button" class="tab-btn active" data-report="bookings">Booking Report</button>
+                <button type="button" class="tab-btn" data-report="flights">Flight Report</button>
+                <button type="button" class="tab-btn" data-report="customers">Customer Report</button>
+                <button type="button" class="tab-btn" data-report="revenue">Revenue Report</button>
+              </div>
+              <div class="actions-cell no-print">
+                <button type="button" class="btn btn-outline btn-sm" id="export-report-csv-btn">Export CSV</button>
+                <button type="button" class="btn btn-primary btn-sm" id="print-report-btn">Print Report</button>
+              </div>
+            </div>
+
+            <div id="report-summary-strip" class="kpi-grid" style="grid-template-columns: repeat(4, 1fr);"></div>
+            <div id="report-table-wrap" class="table-responsive"></div>
+          </div>
+        </section>
+
+        <!-- 9. SETTINGS -->
+        <section id="section-settings" class="admin-section">
+          <div class="settings-grid">
+            <form id="admin-profile-form" class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Administrator Profile</h3>
+                  <p>Update your display name, email, and role</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="setting-admin-name">Full Name</label>
+                <input type="text" id="setting-admin-name" required />
+              </div>
+              <div class="form-group">
+                <label for="setting-admin-email">Admin Email</label>
+                <input type="email" id="setting-admin-email" required />
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="setting-admin-role">Role Title</label>
+                  <input type="text" id="setting-admin-role" required />
+                </div>
+                <div class="form-group">
+                  <label for="setting-admin-phone">Phone</label>
+                  <input type="tel" id="setting-admin-phone" required />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+
+            <form id="admin-password-form" class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Security &amp; Password</h3>
+                  <p>Change your administrator login password</p>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="setting-curr-pass">Current Password</label>
+                <input type="password" id="setting-curr-pass" required />
+              </div>
+              <div class="form-group">
+                <label for="setting-new-pass">New Password (min 6 chars)</label>
+                <input type="password" id="setting-new-pass" required minlength="6" />
+              </div>
+              <div class="form-group">
+                <label for="setting-confirm-pass">Confirm New Password</label>
+                <input type="password" id="setting-confirm-pass" required minlength="6" />
+              </div>
+              <p class="form-error" id="password-error"></p>
+              <button type="submit" class="btn btn-primary">Update Password</button>
+            </form>
+
+            <form id="website-settings-form" class="card" style="grid-column: 1 / -1;">
+              <div class="card-header">
+                <div>
+                  <h3>Website &amp; Fare Settings</h3>
+                  <p>Configure airline branding, support contact, and pricing parameters</p>
+                </div>
+              </div>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="setting-site-name">Airline / Website Name</label>
+                  <input type="text" id="setting-site-name" required />
+                </div>
+                <div class="form-group">
+                  <label for="setting-support-email">Support Email</label>
+                  <input type="email" id="setting-support-email" required />
+                </div>
+                <div class="form-group">
+                  <label for="setting-currency">Currency Symbol</label>
+                  <input type="text" id="setting-currency" maxlength="3" required />
+                </div>
+              </div>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="setting-tax">Airport Tax Rate (%)</label>
+                  <input type="number" id="setting-tax" min="0" max="50" required />
+                </div>
+                <div class="form-group">
+                  <label for="setting-legroom">Extra Legroom Seat Fee</label>
+                  <input type="number" id="setting-legroom" min="0" max="300" required />
+                </div>
+                <div class="form-group">
+                  <label for="setting-allow-reg">Customer Registration</label>
+                  <select id="setting-allow-reg">
+                    <option value="true">Enabled</option>
+                    <option value="false">Disabled</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Website Settings</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- REUSABLE CRUD MODAL -->
+  <div id="admin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-dialog" id="admin-modal-dialog">
+      <div class="modal-header">
+        <h3 id="admin-modal-title">Modal</h3>
+        <button type="button" class="modal-close" id="admin-modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="admin-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="admin-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

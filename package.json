@@ -1,0 +1,11 @@
+{
+  "name": "skyblue-airways-booking",
+  "version": "1.0.0",
+  "description": "SkyBlue Airways — Responsive Airport Ticket Booking Website & Admin Operations Panel built with HTML, CSS, and JavaScript.",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve . -l 3000",
+    "dev": "npx --yes serve . -l 3000",
+    "check": "node --check data.js && node --check app.js && node --check admin-data.js && node --check admin.js"
+  }
+}
